@@ -49,11 +49,13 @@ import {
   IconSparkles,
   IconUsers,
 } from '@tabler/icons-react';
+import { WorkspacePages } from './pages.jsx';
+import '@mantine/core/styles.css';
 import './styles.css';
 
 const navigation = [
   { label: 'Overview', icon: IconLayoutDashboard },
-  { label: 'Components', icon: IconComponents, active: true },
+  { label: 'Components', icon: IconComponents },
   { label: 'Analytics', icon: IconChartBar },
   { label: 'Team', icon: IconUsers },
   { label: 'Settings', icon: IconSettings },
@@ -106,10 +108,20 @@ function App() {
   const [description, setDescription] = useState('');
   const [volume, setVolume] = useState(68);
   const [activeTab, setActiveTab] = useState('preview');
+  const [activePage, setActivePage] = useState('Components');
+  const [dialogType, setDialogType] = useState('component');
   const [opened, { open, close }] = useDisclosure(false);
   const normalizedQuery = query.trim().toLowerCase();
   const isVisible = (labels) =>
     !normalizedQuery || labels.some((label) => label.includes(normalizedQuery));
+  const openComponentRequest = () => {
+    setDialogType('component');
+    open();
+  };
+  const openInviteDialog = () => {
+    setDialogType('invite');
+    open();
+  };
 
   return (
     <MantineProvider
@@ -152,19 +164,20 @@ function App() {
 
           <Text className="nav-label">WORKSPACE</Text>
           <nav className="side-nav" aria-label="Main navigation">
-            {navigation.map(({ label, icon: Icon, active }) => (
+            {navigation.map(({ label, icon: Icon }) => (
               <a
-                className={`nav-item${active ? ' active' : ''}`}
-                href={active ? '#top' : '#'}
+                className={`nav-item${activePage === label ? ' active' : ''}`}
+                href={`#${label.toLowerCase()}`}
                 key={label}
                 onClick={(event) => {
-                  if (!active) event.preventDefault();
+                  event.preventDefault();
+                  setActivePage(label);
                 }}
-                aria-current={active ? 'page' : undefined}
+                aria-current={activePage === label ? 'page' : undefined}
               >
                 <Icon size={18} stroke={1.8} />
                 <span>{label}</span>
-                {label === 'Components' && <span className="nav-indicator" />}
+                {activePage === label && <span className="nav-indicator" />}
               </a>
             ))}
           </nav>
@@ -198,7 +211,7 @@ function App() {
             <div className="breadcrumbs">
               <span>Workspace</span>
               <span className="breadcrumb-separator">/</span>
-              <strong>Components</strong>
+              <strong>{activePage}</strong>
             </div>
             <Group gap="sm">
               <Button
@@ -211,12 +224,18 @@ function App() {
                 <span className="notification-dot" />
               </Button>
               <div className="topbar-divider" />
-              <Button variant="default" leftSection={<IconCirclePlus size={16} />} size="sm">
+              <Button
+                variant="default"
+                leftSection={<IconCirclePlus size={16} />}
+                size="sm"
+                onClick={openInviteDialog}
+              >
                 Invite team
               </Button>
             </Group>
           </header>
 
+          {activePage === 'Components' ? (
           <Container className="page-container" size="xl">
             <section className="page-intro">
               <div className="intro-copy">
@@ -242,7 +261,7 @@ function App() {
                 <Button
                   leftSection={<IconCirclePlus size={16} />}
                   size="sm"
-                  onClick={open}
+                  onClick={openComponentRequest}
                 >
                   Add component
                 </Button>
@@ -588,19 +607,41 @@ function App() {
               </Group>
             </footer>
           </Container>
+          ) : (
+            <Container className="page-container" size="xl">
+              <WorkspacePages
+                page={activePage}
+                onNavigate={setActivePage}
+                onInvite={openInviteDialog}
+              />
+            </Container>
+          )}
         </main>
       </div>
 
-      <Modal opened={opened} onClose={close} title="Add a component" centered radius="lg">
+      <Modal
+        opened={opened}
+        onClose={close}
+        title={dialogType === 'invite' ? 'Invite a teammate' : 'Add a component'}
+        centered
+        radius="lg"
+      >
         <Stack>
           <Text c="dimmed" size="sm">
-            Component requests help us build the library around your workflow.
+            {dialogType === 'invite'
+              ? 'Send an invite to someone who should join your workspace.'
+              : 'Component requests help us build the library around your workflow.'}
           </Text>
-          <TextInput label="Component name" placeholder="e.g. Date range picker" />
-          <Textarea label="What do you need?" placeholder="Tell us a little more..." minRows={3} />
+          <TextInput
+            label={dialogType === 'invite' ? 'Email address' : 'Component name'}
+            placeholder={dialogType === 'invite' ? 'name@example.com' : 'e.g. Date range picker'}
+          />
+          {dialogType === 'component' && (
+            <Textarea label="What do you need?" placeholder="Tell us a little more..." minRows={3} />
+          )}
           <Group justify="flex-end">
             <Button variant="default" onClick={close}>Cancel</Button>
-            <Button onClick={close}>Send request</Button>
+            <Button onClick={close}>{dialogType === 'invite' ? 'Send invite' : 'Send request'}</Button>
           </Group>
         </Stack>
       </Modal>
