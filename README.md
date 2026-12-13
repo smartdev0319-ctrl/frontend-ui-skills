@@ -18,6 +18,10 @@ controls, feedback states, tabs, and a team table. Search the category names to
 filter the gallery; the slider, tabs, settings, and invite dialogs are
 interactive.
 
+The dashboard shows a brief branded preloader on first load and during page
+changes. Motion effects are reduced when the operating system requests reduced
+motion.
+
 Mantine's base stylesheet is imported once in `src/main.jsx` so its controls
 are styled consistently across every page. Add new pages inside the existing
 `MantineProvider` and keep using Mantine components for consistent styling.

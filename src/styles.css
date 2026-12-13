@@ -955,6 +955,407 @@ a {
   background: #fbfaff;
 }
 
+.page-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  padding: 22px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(234, 227, 255, .72), transparent 43%),
+    linear-gradient(145deg, #f8f7fc 0%, #f1eff8 100%);
+  animation: preloader-fade-in 180ms ease-out both;
+}
+
+.page-preloader::before,
+.page-preloader::after {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(126, 91, 220, .08);
+  border-radius: 50%;
+  content: '';
+}
+
+.page-preloader::before {
+  transform: translate(-210px, -160px);
+}
+
+.page-preloader::after {
+  width: 470px;
+  height: 470px;
+  transform: translate(230px, 210px);
+}
+
+.preloader-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 390px);
+  padding: 36px 34px 28px;
+  border: 1px solid rgba(227, 224, 237, .9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 24px 70px rgba(48, 39, 82, .11);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  animation: rise-in 420ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.preloader-emblem {
+  position: relative;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 20px;
+  place-items: center;
+}
+
+.preloader-orbit {
+  position: absolute;
+  border: 1px solid rgba(124, 77, 255, .2);
+  border-radius: 50%;
+}
+
+.orbit-outer {
+  inset: 1px;
+  border-top-color: #8969ec;
+  border-right-color: transparent;
+  animation: preloader-spin 2.8s linear infinite;
+}
+
+.orbit-inner {
+  inset: 10px;
+  border-style: dashed;
+  border-color: rgba(124, 77, 255, .14);
+  animation: preloader-spin 8s linear infinite reverse;
+}
+
+.preloader-orbit i {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8868ea;
+  box-shadow: 0 0 0 4px rgba(136, 104, 234, .12);
+}
+
+.preloader-mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 17px;
+  color: #fff;
+  background: linear-gradient(145deg, #9878f5, #704be1);
+  box-shadow: 0 9px 22px rgba(112, 75, 225, .28);
+}
+
+.preloader-page-icon {
+  position: absolute;
+  right: 2px;
+  bottom: 3px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 3px solid white;
+  border-radius: 10px;
+  color: #635087;
+  background: #f0ecfa;
+}
+
+.preloader-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #9691a7;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+}
+
+.preloader-kicker span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b6a8df;
+}
+
+.preloader-card h2 {
+  margin: 11px 0 0;
+  color: #302c43;
+  font-family: Manrope, sans-serif;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+
+.preloader-description {
+  margin-top: 6px;
+  color: #89869a;
+  font-size: 12px;
+}
+
+.preloader-progress {
+  width: min(100%, 218px);
+  height: 4px;
+  margin: 24px auto 13px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #efedf5;
+}
+
+.preloader-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a18af0, #7250df);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: preloader-progress 720ms cubic-bezier(.3, .7, .35, 1) both;
+}
+
+.preloader-footnote {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #aaa6b5;
+  font-size: 10px;
+}
+
+.preloader-footnote span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64b992;
+  box-shadow: 0 0 0 3px rgba(100, 185, 146, .13);
+}
+
+.page-intro {
+  animation: rise-in 480ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.stats-grid > .stat-card {
+  animation: rise-in 520ms cubic-bezier(.2, .75, .3, 1) both;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.stats-grid > .stat-card:nth-child(2) { animation-delay: 55ms; }
+.stats-grid > .stat-card:nth-child(3) { animation-delay: 110ms; }
+.stats-grid > .stat-card:nth-child(4) { animation-delay: 165ms; }
+
+.stats-grid > .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(36, 34, 68, 0.08);
+}
+
+.stat-icon {
+  animation: icon-arrive 440ms cubic-bezier(.2, .8, .2, 1.2) both;
+  animation-delay: 120ms;
+}
+
+.stat-sparkline i {
+  transform-origin: bottom;
+  animation: bar-rise 520ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.stat-sparkline i:nth-child(2) { animation-delay: 35ms; }
+.stat-sparkline i:nth-child(3) { animation-delay: 70ms; }
+.stat-sparkline i:nth-child(4) { animation-delay: 105ms; }
+.stat-sparkline i:nth-child(5) { animation-delay: 140ms; }
+.stat-sparkline i:nth-child(6) { animation-delay: 175ms; }
+.stat-sparkline i:nth-child(7) { animation-delay: 210ms; }
+
+.component-section {
+  animation: rise-in 500ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.component-section:nth-child(2) { animation-delay: 60ms; }
+.component-section:nth-child(3) { animation-delay: 120ms; }
+.component-section:nth-child(4) { animation-delay: 180ms; }
+.component-section:nth-child(5) { animation-delay: 240ms; }
+
+.component-section .component-card {
+  animation: rise-in 460ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.component-section .component-card:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.component-card {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.component-card:hover {
+  transform: translateY(-2px);
+  border-color: #ded8f1;
+  box-shadow: 0 10px 24px rgba(36, 34, 68, 0.065);
+}
+
+.workspace-grid > .workspace-panel {
+  animation: rise-in 520ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.workspace-grid > .workspace-panel:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.activity-entry {
+  border-radius: 8px;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.activity-entry:hover {
+  transform: translateX(3px);
+  background-color: #faf9fd;
+}
+
+.activity-entry:nth-child(2) { animation: rise-in 450ms ease both; animation-delay: 70ms; }
+.activity-entry:nth-child(3) { animation: rise-in 450ms ease both; animation-delay: 140ms; }
+
+.bar-column > span {
+  transform-origin: bottom;
+  animation: bar-rise 700ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.bar-column:nth-child(2) > span { animation-delay: 45ms; }
+.bar-column:nth-child(3) > span { animation-delay: 90ms; }
+.bar-column:nth-child(4) > span { animation-delay: 135ms; }
+.bar-column:nth-child(5) > span { animation-delay: 180ms; }
+.bar-column:nth-child(6) > span { animation-delay: 225ms; }
+.bar-column:nth-child(7) > span { animation-delay: 270ms; }
+.bar-column:nth-child(8) > span { animation-delay: 315ms; }
+.bar-column:nth-child(9) > span { animation-delay: 360ms; }
+.bar-column:nth-child(10) > span { animation-delay: 405ms; }
+.bar-column:nth-child(11) > span { animation-delay: 450ms; }
+.bar-column:nth-child(12) > span { animation-delay: 495ms; }
+
+.main-content .mantine-Button-root {
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.main-content .mantine-Button-root:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.main-content .mantine-Button-root:not(:disabled):active {
+  transform: translateY(0) scale(.98);
+}
+
+.component-card .mantine-Input-input {
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.component-card .mantine-Input-input:focus {
+  box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.12);
+}
+
+.component-card .mantine-Tabs-tab {
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.component-card .mantine-Checkbox-input,
+.component-card .mantine-Switch-track,
+.component-card .mantine-Switch-thumb,
+.component-card .mantine-Slider-thumb,
+.component-card .mantine-SegmentedControl-indicator {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.component-card .mantine-Checkbox-input:focus-visible,
+.component-card .mantine-Switch-input:focus-visible + .mantine-Switch-track,
+.component-card .mantine-Slider-thumb:focus-visible {
+  box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.16);
+}
+
+.mantine-Progress-section {
+  transform-origin: left center;
+  animation: progress-reveal 700ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes icon-arrive {
+  from {
+    opacity: 0;
+    transform: scale(.78);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bar-rise {
+  from {
+    opacity: .4;
+    transform: scaleY(.14);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes progress-reveal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes preloader-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloader-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes preloader-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (min-width: 1500px) {
   .page-container {
     padding-right: 56px;
@@ -1027,4 +1428,24 @@ a {
   body { background: white; }
   .page-container { max-width: none; padding: 12px; }
   .component-card, .stat-card { break-inside: avoid; box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .preloader-orbit {
+    animation: none !important;
+  }
+
+  .preloader-progress span {
+    animation: none !important;
+    transform: scaleX(1);
+  }
 }

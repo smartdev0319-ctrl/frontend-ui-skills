@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Alert,
@@ -103,17 +103,69 @@ function ComponentCard({ title, meta, children, className = '' }) {
   );
 }
 
+function PagePreloader({ page }) {
+  const destination = navigation.find((item) => item.label === page) || navigation[1];
+  const DestinationIcon = destination.icon;
+
+  return (
+    <div className="page-preloader" role="status" aria-live="polite">
+      <div className="preloader-card">
+        <div className="preloader-emblem" aria-hidden="true">
+          <span className="preloader-orbit orbit-outer"><i /></span>
+          <span className="preloader-orbit orbit-inner"><i /></span>
+          <span className="preloader-mark"><IconCommand size={25} stroke={2} /></span>
+          <span className="preloader-page-icon"><DestinationIcon size={16} stroke={1.8} /></span>
+        </div>
+        <Text className="preloader-kicker">CONTROL ROOM <span /> WORKSPACE</Text>
+        <Title order={2}>Preparing {page}</Title>
+        <Text className="preloader-description">
+          Bringing everything together for you.
+        </Text>
+        <div className="preloader-progress" aria-hidden="true">
+          <span />
+        </div>
+        <div className="preloader-footnote">
+          <span />
+          Just a moment
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [query, setQuery] = useState('');
   const [description, setDescription] = useState('');
   const [volume, setVolume] = useState(68);
   const [activeTab, setActiveTab] = useState('preview');
   const [activePage, setActivePage] = useState('Components');
+  const [loadingPage, setLoadingPage] = useState('Components');
+  const [isPageLoading, setIsPageLoading] = useState(true);
   const [dialogType, setDialogType] = useState('component');
   const [opened, { open, close }] = useDisclosure(false);
+  const navigationTimer = useRef(null);
   const normalizedQuery = query.trim().toLowerCase();
   const isVisible = (labels) =>
     !normalizedQuery || labels.some((label) => label.includes(normalizedQuery));
+  useEffect(() => {
+    const initialTimer = window.setTimeout(() => setIsPageLoading(false), 760);
+    return () => {
+      window.clearTimeout(initialTimer);
+      if (navigationTimer.current !== null) {
+        window.clearTimeout(navigationTimer.current);
+      }
+    };
+  }, []);
+  const navigateToPage = (page) => {
+    if (page === activePage || isPageLoading) return;
+    setLoadingPage(page);
+    setIsPageLoading(true);
+    navigationTimer.current = window.setTimeout(() => {
+      setActivePage(page);
+      setIsPageLoading(false);
+      navigationTimer.current = null;
+    }, 720);
+  };
   const openComponentRequest = () => {
     setDialogType('component');
     open();
@@ -171,7 +223,7 @@ function App() {
                 key={label}
                 onClick={(event) => {
                   event.preventDefault();
-                  setActivePage(label);
+                  navigateToPage(label);
                 }}
                 aria-current={activePage === label ? 'page' : undefined}
               >
@@ -611,7 +663,7 @@ function App() {
             <Container className="page-container" size="xl">
               <WorkspacePages
                 page={activePage}
-                onNavigate={setActivePage}
+                onNavigate={navigateToPage}
                 onInvite={openInviteDialog}
               />
             </Container>
@@ -645,6 +697,7 @@ function App() {
           </Group>
         </Stack>
       </Modal>
+      {isPageLoading && <PagePreloader page={loadingPage} />}
     </MantineProvider>
   );
 }
